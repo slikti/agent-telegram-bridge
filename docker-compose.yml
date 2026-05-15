@@ -1,0 +1,13 @@
+services:
+  agent-telegram-bridge:
+    build: .
+    container_name: agent-telegram-bridge
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data
+      - /srv/projects:/srv/projects
+      # Mount host agent auth/config only if you understand what you expose:
+      # - ~/.claude:/home/node/.claude:ro
+      # - ~/.codex:/home/node/.codex:ro

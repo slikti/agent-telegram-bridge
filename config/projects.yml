@@ -1,0 +1,100 @@
+# Copy this file and edit for your server.
+# Every project runs on the user's own server and uses the user's own Telegram bot.
+
+projects:
+  demo:
+    name: Demo project
+    path: /srv/projects/demo
+
+    # Choose: claude or codex
+    agent: claude
+
+    # Commands are executed from project.path.
+    # Keep commands explicit. Do not put destructive commands here unless you understand the risk.
+    checks:
+      - git status --short
+      # - npm test
+      # - npm run build
+
+    deploy:
+      enabled: false
+      command: "echo 'Configure deploy.command in config/projects.yml'"
+      url: "https://example.com"
+
+    preview:
+      url: "https://preview.example.com"
+
+    git:
+      # If true, bridge creates a local commit after a successful task.
+      # Recommended false for MVP: review /diff first, then commit manually or ask the agent.
+      autoCommit: false
+      branchPrefix: "bot/"
+
+    # Multi-agent missions run several read-only specialist agents in parallel,
+    # then pass their summaries to one builder agent that may edit the project.
+    mission:
+      defaultRoles: [leader, product, designer, marketer, qa, frontend, backend, content, builder]
+      maxParallel: 4
+      useWorktrees: true
+
+    roles:
+      leader:
+        name: Leader
+        canModify: false
+        prompt: "Разбей цель на план, зависимости, риски и порядок выполнения."
+      product:
+        name: Product
+        canModify: false
+        prompt: "Определи пользователя, ценность, MVP scope и критерии готовности."
+      designer:
+        name: Designer
+        canModify: false
+        prompt: "Продумай UX/UI, экраны, состояния и визуальные рекомендации."
+      marketer:
+        name: Marketer
+        canModify: false
+        prompt: "Сформулируй позиционирование, оффер, каналы, тексты и метрики."
+      qa:
+        name: QA
+        canModify: false
+        prompt: "Составь тест-план, smoke checks, edge cases и критерии приёмки."
+      frontend:
+        name: Frontend
+        canModify: true
+        prompt: "Реализуй frontend/UI часть в изолированном worktree: экраны, UX, состояния, адаптивность и визуальная полировка."
+      backend:
+        name: Backend
+        canModify: true
+        prompt: "Реализуй backend/API/data часть в изолированном worktree: логика, интеграции, хранение данных и проверки."
+      content:
+        name: Content
+        canModify: true
+        prompt: "Реализуй тексты, FAQ, маркетинговые блоки и сообщения в изолированном worktree."
+      builder:
+        name: Builder
+        canModify: true
+        prompt: "Финальный интегратор: проверь применённые патчи, поправь шероховатости, запусти проверки и верни итоговый отчёт."
+
+    agents:
+      claude:
+        command: claude
+        # --print is non-interactive mode. Add your preferred permission flags here after you test locally.
+        # Example for more automation: ["--print", "--permission-mode", "acceptEdits", "--output-format", "text"]
+        args: ["--print", "--output-format", "text"]
+
+      codex:
+        command: codex
+        # {workspace} and {summaryFile} are replaced by the bridge.
+        # The prompt is passed through stdin because the last arg is "-".
+        args:
+          - exec
+          - --cd
+          - "{workspace}"
+          - --sandbox
+          - workspace-write
+          - --ask-for-approval
+          - never
+          - --output-last-message
+          - "{summaryFile}"
+          - --json
+          - "-"

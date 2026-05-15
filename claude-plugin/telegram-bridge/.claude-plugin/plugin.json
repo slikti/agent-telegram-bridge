@@ -1,0 +1,7 @@
+{
+  "name": "telegram-bridge",
+  "version": "0.1.0",
+  "description": "Telegram-friendly reporting and deploy-safe behavior for tasks launched through Agent Telegram Bridge.",
+  "license": "MIT",
+  "keywords": ["telegram", "devops", "reporting", "deploy", "agent"]
+}

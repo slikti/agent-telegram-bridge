@@ -1,0 +1,24 @@
+projects:
+  biopark-site:
+    name: Биопарк сайт
+    path: /srv/projects/biopark-site
+    agent: claude
+    checks:
+      - npm install
+      - npm run build
+    deploy:
+      enabled: true
+      command: docker compose up -d --build
+      url: "https://biopark.example.ru"
+    preview:
+      url: "https://preview-biopark.example.ru"
+    git:
+      autoCommit: false
+      branchPrefix: "bot/"
+    agents:
+      claude:
+        command: claude
+        args: ["--print", "--output-format", "text"]
+      codex:
+        command: codex
+        args: ["exec", "--cd", "{workspace}", "--sandbox", "workspace-write", "--ask-for-approval", "never", "--output-last-message", "{summaryFile}", "--json", "-"]

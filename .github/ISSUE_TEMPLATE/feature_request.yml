@@ -1,0 +1,37 @@
+name: Feature request
+description: Suggest an improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What workflow is hard or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should Agent Telegram Bridge do?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: What have you tried instead?
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Area
+      options:
+        - label: Telegram bot commands
+        - label: Mini App
+        - label: Codex runner
+        - label: Claude Code runner
+        - label: SSH/server onboarding
+        - label: Multi-agent missions
+        - label: Deployment/checks
+        - label: Documentation

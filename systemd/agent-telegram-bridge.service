@@ -1,0 +1,24 @@
+[Unit]
+Description=Agent Telegram Bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/agent-telegram-bridge
+EnvironmentFile=/opt/agent-telegram-bridge/.env
+ExecStart=/usr/bin/node /opt/agent-telegram-bridge/dist/index.js
+Restart=always
+RestartSec=5
+User=agentbridge
+Group=agentbridge
+
+# Hardening. Adjust if your deploy command needs broader access.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=false
+ReadWritePaths=/opt/agent-telegram-bridge /srv/projects
+
+[Install]
+WantedBy=multi-user.target

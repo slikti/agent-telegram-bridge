@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/
+.env
+.env.*
+!.env.example
+config/projects.local.yml
+*.log
+.DS_Store
